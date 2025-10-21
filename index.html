@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi Marscia</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    color: #4a2c2a;
+    overflow: hidden;
+  }
+
+  .container {
+    text-align: center;
+    max-width: 700px;
+    padding: 20px;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 25px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    animation: fadeIn 2s ease-in forwards;
+  }
+
+  h1, p {
+    opacity: 0;
+    margin: 10px 0;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    animation: fadeInText 2s ease-in forwards;
+  }
+
+  p {
+    font-size: 1.3rem;
+    line-height: 1.8;
+  }
+
+  p:nth-child(2) { animation: fadeInText 2s ease-in forwards 2s; }
+  p:nth-child(3) { animation: fadeInText 2s ease-in forwards 4s; }
+  p:nth-child(4) { animation: fadeInText 2s ease-in forwards 6s; }
+  p:nth-child(5) { animation: fadeInText 2s ease-in forwards 8s; }
+  p:nth-child(6) { animation: fadeInText 2s ease-in forwards 10s; }
+  p:nth-child(7) { animation: fadeInText 2s ease-in forwards 12s; }
+
+  /* Desaparición total del texto */
+  .container.hide {
+    animation: fadeOutText 2s ease-in forwards 14s;
+  }
+
+  @keyframes fadeInText {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fadeOutText {
+    to { opacity: 0; transform: scale(0.95); }
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  /* Corazones flotando */
+  .heart {
+    position: absolute;
+    bottom: -20px;
+    width: 20px;
+    height: 20px;
+    background: #ff6f91;
+    transform: rotate(45deg);
+    animation: floatUp 6s infinite ease-in;
+  }
+
+  .heart::before,
+  .heart::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    background: #ff6f91;
+    border-radius: 50%;
+  }
+
+  .heart::before { top: -10px; left: 0; }
+  .heart::after { left: -10px; top: 0; }
+
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-800px) rotate(45deg); opacity: 0; }
+  }
+
+  .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .heart:nth-child(2) { left: 30%; animation-delay: 2s; }
+  .heart:nth-child(3) { left: 50%; animation-delay: 4s; }
+  .heart:nth-child(4) { left: 70%; animation-delay: 1s; }
+  .heart:nth-child(5) { left: 90%; animation-delay: 3s; }
+
+  /* Personita */
+  .person {
+    position: absolute;
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    opacity: 0;
+    animation: showPerson 2s ease-in forwards 16s;
+  }
+
+  @keyframes showPerson {
+    to { opacity: 1; }
+  }
+
+  .head {
+    width: 120px;
+    height: 120px;
+    background: #fcd5ce;
+    border-radius: 50%;
+    position: relative;
+    margin: 0 auto;
+    border: 3px solid #b56576;
+  }
+
+  .eye {
+    position: absolute;
+    top: 40px;
+    width: 20px;
+    height: 20px;
+    background: #4a2c2a;
+    border-radius: 50%;
+  }
+
+  .eye.left { left: 30px; }
+  .eye.right { right: 30px; }
+
+  .mouth {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    width: 40px;
+    height: 20px;
+    border-bottom: 5px solid #d62828;
+    border-radius: 50%;
+    transform: translateX(-50%);
+  }
+
+  .body {
+    width: 100px;
+    height: 150px;
+    background: #ffb3c6;
+    border-radius: 50px;
+    margin: 10px auto 0;
+    position: relative;
+  }
+
+  .arm {
+    position: absolute;
+    width: 40px;
+    height: 100px;
+    background: #fcd5ce;
+    border-radius: 20px;
+    top: 20px;
+    transform-origin: top center;
+  }
+
+  .arm.left { left: -30px; transform: rotate(30deg); }
+  .arm.right { right: -30px; animation: blowKiss 6s ease-in-out infinite 18s; }
+
+  @keyframes blowKiss {
+    0%, 70%, 100% { transform: rotate(-30deg); }
+    40% { transform: rotate(-10deg); }
+  }
+
+  /* Corazones grandes que salen volando */
+  .big-heart {
+    position: absolute;
+    left: 50%;
+    bottom: 250px;
+    width: 200px;
+    height: 200px;
+    background: #ff6f91;
+    transform: rotate(45deg) scale(0);
+    opacity: 0;
+    border-radius: 20px;
+    animation: flyHeart 10s ease-in-out infinite 19s;
+  }
+
+  .big-heart::before,
+  .big-heart::after {
+    content: '';
+    position: absolute;
+    width: 200px;
+    height: 200px;
+    background: #ff6f91;
+    border-radius: 50%;
+  }
+
+  .big-heart::before { top: -100px; left: 0; }
+  .big-heart::after { left: -100px; top: 0; }
+
+  @keyframes flyHeart {
+    0% { transform: translate(0,0) rotate(45deg) scale(0); opacity: 0; }
+    20% { transform: translate(0,0) rotate(45deg) scale(1); opacity: 1; }
+    60% { transform: translate(200px,-200px) rotate(45deg) scale(1); opacity: 1; }
+    100% { transform: translate(400px,-400px) rotate(45deg) scale(1.1); opacity: 0; }
+  }
+
+  .big-heart span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg);
+  font-size: 1.8rem;
+  color: white;
+  font-weight: bold;
+  text-align: center;
+  width: 160px;
+  line-height: 1.3;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+  z-index: 5;
+}
+
+</style>
+</head>
+<body>
+
+<div class="container hide">
+  <h1>Para mi Marscia ❤️</h1>
+  <p>Desde que llegaste, todo cambió en mí.</p>
+  <p>Ya no veo los días iguales, porque tú les das sentido.</p>
+  <p>Tu forma de mirarme, de reír, de estar... me basta.</p>
+  <p>No necesito promesas, solo seguir construyendo contigo.</p>
+  <p>Eres mi calma, mi suerte, mi motivo y mi todo.</p>
+  <p>Te amo más de lo que las palabras pueden decir.</p>
+  <p>Este beso... es solo para ti 💋</p>
+</div>
+
+<!-- corazones flotando -->
+<div class="heart"></div>
+<div class="heart"></div>
+<div class="heart"></div>
+<div class="heart"></div>
+<div class="heart"></div>
+
+<!-- Personita y corazón final -->
+<div class="person">
+  <div class="head">
+    <div class="eye left"></div>
+    <div class="eye right"></div>
+    <div class="mouth"></div>
+  </div>
+  <div class="body">
+    <div class="arm left"></div>
+    <div class="arm right"></div>
+  </div>
+</div>
+
+<div class="big-heart">
+  <span>Te amo Marscia con todo mi ser💖</span>
+</div>
+
+
+<audio id="bg-music" src="musica.mp3" autoplay loop></audio>
+
+</body>
+
+
+</html>
