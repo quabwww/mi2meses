@@ -267,8 +267,14 @@
 
 
 <audio id="bg-music" src="musica.mp3" autoplay loop></audio>
-
+<script>
+  const music = document.getElementById("bg-music");
+  document.body.addEventListener("click", () => {
+    music.play().catch(()=>{});
+  }, { once: true });
+</script>
 </body>
 
 
 </html>
+
